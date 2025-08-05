@@ -4,7 +4,6 @@ import facebookIcon from '../assets/Images/facebookIcon.png';
 import googleIcon from '../assets/Images/googleIcon.png';
 import twitterIcon from '../assets/Images/twitterIcon.png';
 import { useNavigation } from '@react-navigation/native';
-import Icon from 'react-native-vector-icons/Feather';
 import UserStorage from '../UserData/UserStorage';
 
 const LoginScreen = () => {
@@ -45,9 +44,9 @@ const LoginScreen = () => {
       Alert.alert('Log in', 'Credential is invalid')
       return
     }
-        // for (const user of users) {
+    // for (const user of users) {
     // }
-    navigation.navigate('Home')
+    navigation.navigate('MainTab')
   }
 
   return (
@@ -58,6 +57,8 @@ const LoginScreen = () => {
       <TextInput
         style={styles.input}
         placeholder="Email"
+        keyboardType="email-address"
+        autoCapitalize="none"
         value={email}
         onChangeText={setEmail}
 
@@ -67,8 +68,8 @@ const LoginScreen = () => {
           style={styles.passwordInput}
           placeholder="Enter your password"
           secureTextEntry={!secure}
-                  value={password}
-        onChangeText={setPassword}
+          value={password}
+          onChangeText={setPassword}
         />
         <TouchableOpacity onPress={() => setSecure(!secure)} style={styles.eyeIcon}>
           <Image
@@ -83,7 +84,7 @@ const LoginScreen = () => {
 
       </View>
 
-      <TouchableOpacity onPress={()=>navigation.navigate('ForgotPassword')}>
+      <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')}>
         <Text style={styles.forgotButton}>Forgot password?</Text>
       </TouchableOpacity>
 

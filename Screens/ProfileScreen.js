@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { SectionList, Text, View, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
 import UserStorage from '../UserData/UserStorage';
 import { useNavigation } from '@react-navigation/native';
@@ -6,34 +6,44 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 function ProfileScreen() {
+  const [users, setUsers] = useState([]);
 
   const navigation = useNavigation();
+
+  const loadUserData = async () => {
+    const data = await UserStorage.getUsers()
+    setUsers(data)
+  }
+
+  useEffect(() => {
+    loadUserData()
+  }, [])
 
   const data = [
     {
       title: '',
       data: [
-        { label: 'Edit Profile', icon: 'pencil-outline', screen: 'EditProfile' },
-        { label: 'Add Pin', icon: 'lock-closed-outline', screen: 'AddPin' },
+        { label: 'Edit Profile' },
+        { label: 'Add Pin' },
       ],
     },
     {
       title: '',
       data: [
-        { label: 'Settings', icon: 'settings-outline', screen: 'Settings' },
-        { label: 'Invite a friend', icon: 'person-add-outline', screen: 'InviteFriend' },
+        { label: 'Settings' },
+        { label: 'Invite a friend' },
       ],
     },
     {
       title: '',
       data: [
-        { label: 'Logout', icon: 'log-out-outline', danger: true },
-        { label: 'Delete Account', icon: 'log-out-outline', danger: true },
+        { label: 'Logout', danger: true },
+        { label: 'Delete Account', danger: true },
       ],
     },
   ];
 
-  const renderItem = ({ item, index, section }) => {
+  const profileCell = ({ item, index, section }) => {
     const isFirst = index === 0;
     const isLast = index === section.data.length - 1;
 
@@ -52,7 +62,7 @@ function ProfileScreen() {
         await AsyncStorage.removeItem('isLogin')
         await UserStorage.clearUsers()
         navigation.replace("Login")
-        console.log('User logged out')
+        console.log('Account deleted')
       } catch (error) {
         console.error('clearUsers Error:', error)
       }
@@ -73,7 +83,7 @@ function ProfileScreen() {
                 'Are you sure you want to logout?',
                 [
                   { text: 'Cancel', style: 'cancel' },
-                  { text: 'Logout', style: 'destructive', onPress: () => logout() }
+                  { text: 'Logout', style: 'destructive', onPress: logout }
                 ]
               );
             } else if (item.label === 'Delete Account') {
@@ -82,7 +92,7 @@ function ProfileScreen() {
                 'This action is irreversible. Are you sure?',
                 [
                   { text: 'Cancel', style: 'cancel' },
-                  { text: 'Delete', style: 'destructive', onPress: () => console.log('Account deleted') }
+                  { text: 'Delete', style: 'destructive', onPress: deleteAccount }
                 ]
               );
             } else if (item.screen) {
@@ -97,21 +107,27 @@ function ProfileScreen() {
     );
   };
 
+  const profileImageCell = () => {
+    return (
+      <View style={styles.imageContainer}>
+        <Image
+          source={{ uri: 'https://randomuser.me/api/portraits/men/44.jpg' }}
+          style={styles.profileImage}
+        />
+        <Text>{users[0]?.email ?? 'No Email'}</Text>
+
+      </View>
+    );
+  }
+
   const renderSectionHeader = () => <View style={styles.sectionSpacing} />;
 
   return (
     <SectionList
       sections={data}
       keyExtractor={(item, index) => item.label + index}
-      ListHeaderComponent={() => (
-        <View style={styles.imageContainer}>
-          <Image
-            source={{ uri: 'https://randomuser.me/api/portraits/women/44.jpg' }}
-            style={styles.profileImage}
-          />
-        </View>
-      )}
-      renderItem={renderItem}
+      ListHeaderComponent={profileImageCell}
+      renderItem={profileCell}
       contentContainerStyle={styles.listContainer}
       renderSectionHeader={renderSectionHeader}
       stickySectionHeadersEnabled={false}
@@ -146,7 +162,6 @@ const styles = StyleSheet.create({
   listContainer: {
     paddingHorizontal: 20,
     paddingBottom: 20,
-    // gap: 0
   },
   row: {
     flexDirection: 'row',
@@ -156,6 +171,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 40,
     marginBottom: 20,
+    gap: 20
   },
   profileImage: {
     width: 150,

@@ -10,7 +10,7 @@ import SignUpScreen from './PreLogIn/SignUpScreen.js';
 import ForgotPasswordScreen from './PreLogIn/ForgotPasswordScreen.js';
 import MainTab from './Tabbar/MainTab.js';
 import UserDetailScreen from './Screens/UserDetailScreen.js';
-import VerifyOTPScreen from './PreLogIn/VerifyOTPScreen.tsx'
+import VerifyOTPScreen from './PreLogIn/VerifyOTPScreen.js'
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

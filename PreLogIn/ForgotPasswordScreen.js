@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import UserStorage from '../UserData/UserStorage';
 
 const ForgotPasswordScreen = () => {
 
@@ -19,6 +20,14 @@ const ForgotPasswordScreen = () => {
     if (!emailRegex.test(email)) {
       Alert.alert('Email', 'Please enter a valid email address');
       return;
+    }
+
+       const users = await UserStorage.getUsers()
+
+    const user = users.some((user) => user.email === email)
+    if (!user) {
+      Alert.alert('Log in', 'Credential is invalid')
+      return
     }
 
     navigation.navigate('VerifyOTP')

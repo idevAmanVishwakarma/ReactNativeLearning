@@ -5,6 +5,7 @@ import googleIcon from '../assets/Images/googleIcon.png';
 import twitterIcon from '../assets/Images/twitterIcon.png';
 import { useNavigation } from '@react-navigation/native';
 import UserStorage from '../UserData/UserStorage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LoginScreen = () => {
 
@@ -46,6 +47,13 @@ const LoginScreen = () => {
     }
     // for (const user of users) {
     // }
+
+          try {
+        await AsyncStorage.setItem('isLogin', 'true');
+        console.log('✅ Successfully logged in, isLogin saved!');
+      } catch (error) {
+        console.log('❌ Error saving isLogin:', error);
+      }
     navigation.navigate('MainTab')
   }
 

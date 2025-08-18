@@ -10,17 +10,19 @@ import SignUpScreen from './PreLogIn/SignUpScreen.js';
 import ForgotPasswordScreen from './PreLogIn/ForgotPasswordScreen.js';
 import MainTab from './Tabbar/MainTab.js';
 import UserDetailScreen from './Screens/UserDetailScreen.js';
-import VerifyOTPScreen from './PreLogIn/VerifyOTPScreen.js'
+import VerifyOTPScreen from './PreLogIn/VerifyOTPScreen.js';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Provider } from 'react-redux';
+import { store } from './Screens/store.js';
 
 const Stack = createNativeStackNavigator();
 
 function App() {
-  const [initialRoute, setInitialRoute] = useState<string | null>(null);
+  const [initialRoute, setInitialRoute] = useState(null);
 
   useEffect(() => {
-    const checkStatus = async () => {5
+    const checkStatus = async () => {
       const onboarding = await AsyncStorage.getItem('completeOnboarding');
       const login = await AsyncStorage.getItem('isLogin');
 
@@ -31,29 +33,32 @@ function App() {
       } else {
         setInitialRoute('MainTab')
       }
-    }
+    };
 
-    checkStatus()
-  }, [])
+    checkStatus();
+  }, []);
 
-if (!initialRoute) {
-  return null; // or loading indicator
-}
+  if (!initialRoute) {
+    return null; // or loading spinner
+  }
+
   return (
-    <SafeAreaProvider>
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName={initialRoute}>
-          <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ headerShown: false }} />
-          <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ title: 'WELCOME', headerBackVisible: false }} />
-          <Stack.Screen name="Login" component={LoginScreen} options={{ title: 'LOGIN', headerBackVisible: false }} />
-          <Stack.Screen name="Signup" component={SignUpScreen} options={{ title: 'Sign Up', headerBackVisible: false }} />
-          <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} options={{ title: 'Forgot Password'}} />
-          <Stack.Screen name="VerifyOTP" component={VerifyOTPScreen} options={{ title: 'Verify OTP'}} />
-          <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
-          <Stack.Screen name="UserDetail" component={UserDetailScreen} options={{ title: 'User Detail' }} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </SafeAreaProvider>
+    <Provider store={store}>
+      <SafeAreaProvider>
+        <NavigationContainer>
+          <Stack.Navigator initialRouteName={initialRoute}>
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ title: 'WELCOME', headerBackVisible: false }} />
+            <Stack.Screen name="Login" component={LoginScreen} options={{ title: 'LOGIN', headerBackVisible: false }} />
+            <Stack.Screen name="Signup" component={SignUpScreen} options={{ title: 'Sign Up', headerBackVisible: false }} />
+            <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} options={{ title: 'Forgot Password' }} />
+            <Stack.Screen name="VerifyOTP" component={VerifyOTPScreen} options={{ title: 'Verify OTP' }} />
+            <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
+            <Stack.Screen name="UserDetail" component={UserDetailScreen} options={{ title: 'User Detail' }} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </SafeAreaProvider>
+    </Provider>
   );
 }
 

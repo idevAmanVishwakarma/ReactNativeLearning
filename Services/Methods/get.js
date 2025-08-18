@@ -1,8 +1,8 @@
 import baseUrl from "../Constants/baseUrl.js"
 
-const get = async (endpoint) => {
+const get = async (endpoint, page) => {
   try {
-    const response = await fetch(`${baseUrl}${endpoint}`);
+    const response = await fetch(`${baseUrl}${endpoint}?_page=${page}&_limit=10`);
 
     if (!response.ok) throw new Error('Network response was not ok');
     return await response.json();
